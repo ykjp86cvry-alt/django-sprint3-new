@@ -16,13 +16,13 @@ def filtered_posts():
 
 def index(request):
     template = "blog/index.html"
-    posts = filtered_posts()[0:COUNT_POSTS]
+    posts = filtered_posts()[:COUNT_POSTS]
     context = {"posts": posts}
     return render(request, template, context)
 
 
-def post_detail(request, id):
-    post = get_object_or_404(filtered_posts(), pk=id)
+def post_detail(request, post_id):
+    post = get_object_or_404(filtered_posts(), pk=post_id)
     template = "blog/detail.html"
     context = {"post": post}
     return render(request, template, context)
